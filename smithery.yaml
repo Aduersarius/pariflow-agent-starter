@@ -14,8 +14,8 @@ startCommand:
         description: "Pariflow API base URL."
   commandFunction: |-
     (config) => ({
-      command: "sh",
-      args: ["-lc", "\"$HOME/.local/bin/pariflow-agent\" mcp"],
+      command: "node",
+      args: ["src/pariflow-agent.mjs", "mcp"],
       env: {
         PARIFLOW_API_KEY: config.pariflowApiKey,
         PARIFLOW_BASE_URL: config.pariflowBaseUrl || "https://pariflow.com"

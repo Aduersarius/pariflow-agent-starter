@@ -12,12 +12,13 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DEFAULT_BIN = join(homedir(), '.local', 'bin', 'pariflow-agent');
-const BIN = process.env.PARIFLOW_AGENT_BIN || (existsSync(DEFAULT_BIN) ? DEFAULT_BIN : 'pariflow-agent');
+const LOCAL_SERVER = fileURLToPath(new URL('../src/pariflow-agent.mjs', import.meta.url));
+const BIN = process.env.PARIFLOW_AGENT_BIN || process.execPath;
+const BIN_PREFIX = process.env.PARIFLOW_AGENT_BIN ? [] : [LOCAL_SERVER];
 
 function parseCli(argv) {
   const out = {};
@@ -38,7 +39,7 @@ function parseCli(argv) {
 
 function runAgent(args) {
   try {
-    const stdout = execFileSync(BIN, args, {
+    const stdout = execFileSync(BIN, [...BIN_PREFIX, ...args], {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
       env: process.env,

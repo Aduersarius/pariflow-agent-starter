@@ -1,11 +1,15 @@
 FROM node:22-alpine
 
+WORKDIR /app
+
 ENV NODE_ENV=production \
     PARIFLOW_BASE_URL=https://pariflow.com
 
-RUN npm install -g @pariflow-market/mcp@0.1.0 \
-    && npm cache clean --force
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY src ./src
 
 USER node
 
-ENTRYPOINT ["pariflow-agent", "mcp"]
+ENTRYPOINT ["node", "/app/src/pariflow-agent.mjs", "mcp"]

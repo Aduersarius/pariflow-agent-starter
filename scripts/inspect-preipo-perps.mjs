@@ -1,14 +1,13 @@
 #!/usr/bin/env node
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DEFAULT_BIN = join(homedir(), '.local', 'bin', 'pariflow-agent');
-const BIN = process.env.PARIFLOW_AGENT_BIN || (existsSync(DEFAULT_BIN) ? DEFAULT_BIN : 'pariflow-agent');
+const LOCAL_SERVER = fileURLToPath(new URL('../src/pariflow-agent.mjs', import.meta.url));
+const BIN = process.env.PARIFLOW_AGENT_BIN || process.execPath;
+const BIN_PREFIX = process.env.PARIFLOW_AGENT_BIN ? [] : [LOCAL_SERVER];
 const WATCHLIST = ['SPCX', 'ANT', 'IO-ANTH', 'IO-OAI', 'NVDA', 'TSLA', 'GOLD', 'SILVER', 'SP500'];
 
-const raw = execFileSync(BIN, ['list-perps', '--limit', '500'], { encoding: 'utf8' });
+const raw = execFileSync(BIN, [...BIN_PREFIX, 'list-perps', '--limit', '500'], { encoding: 'utf8' });
 const parsed = JSON.parse(raw);
 const instruments = Array.isArray(parsed) ? parsed : parsed?.instruments || parsed?.data || [];
 

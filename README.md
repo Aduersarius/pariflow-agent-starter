@@ -1,14 +1,14 @@
-# Pariflow Agent Starter (MCP + CLI — DEMO-First Workflow)
+# Pariflow Agent MCP Server & CLI
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
-<!-- Replace after claiming on glama.ai/mcp (required by awesome-mcp-servers PR checklist):
+<!-- Replace after approval on glama.ai/mcp:
 [![Glama MCP](https://glama.ai/mcp/servers/@Aduersarius/pariflow-agent-starter/badge.svg)](https://glama.ai/mcp/servers/@Aduersarius/pariflow-agent-starter)
 -->
 
-Starter templates, risk-bounded DEMO strategy configs, and Claude Code / Codex / Cursor workflows for the **Pariflow Agent MCP & CLI** (`pariflow-agent`).
+Self-contained open-source **Model Context Protocol (MCP) stdio server** ([`src/pariflow-agent.mjs`](src/pariflow-agent.mjs)), CLI, and DEMO-first strategy workflows for **Pariflow** (`pariflow.com`).
 
-Use an AI coding agent to pull large mapped prediction-market whale flow, filter conflicting signals, preview orders, inspect 211 perpetual futures (including Pre-IPO SpaceX/Anthropic/OpenAI and 24/7 NVDA/TSLA/Gold/S&P 500), and run a **persistent 30-day server-side DEMO strategy** against live market quotes — using a free `$10,000` virtual balance with zero real funds at risk.
+Built on `@modelcontextprotocol/sdk` and `zod`, the server exposes **19 annotated MCP tools** and **1 prompt** directly from this repository so Claude Code, Codex, Cursor, or any MCP client can inspect prediction markets, screen whale flow, preview orders, inspect 211 perpetual futures (including Pre-IPO SpaceX/Anthropic/OpenAI and 24/7 NVDA/TSLA/Gold/S&P 500), and schedule **30-day server-side DEMO-only strategies** on a free `$10,000` virtual balance.
 
 > **Important Safety Boundaries**
 > - **Read-only keys cannot trade.** Start with a read-only key for discovery, account checks, and order previews.
@@ -27,40 +27,38 @@ Use an AI coding agent to pull large mapped prediction-market whale flow, filter
 
 ---
 
-## Quick Setup (1-Click Guided or Manual CLI)
+## Quick Setup (Run Directly From Source or Docker)
 
-### Option A — 1-Click Setup in Claude Code, Codex, or Cursor (Recommended)
-
-1. Sign in to [pariflow.com](https://pariflow.com) and open **Settings → Agent access**.
-2. Create a scoped key (leave **trading disabled** for read-only exploration, or enable it to create/start `DEMO` strategies).
-3. Click your client:
-   - **Claude Code:** Opens Claude Code with a bounded setup prompt and a single-use 10-minute setup code.
-   - **Codex:** Opens a new Codex task with the same prefilled setup prompt.
-   - **Cursor:** Triggers Cursor's native 1-click MCP installer and copies the follow-up verification prompt to your clipboard.
-4. The bootstrap installs `pariflow-agent` locally, exchanges the one-time setup code via `POST /api/agent/setup/claim`, writes `~/.pariflow/agent.json` with `0600` (owner-only) permissions, and calls `get_started` to confirm the connection. Your permanent key is never placed in a deep link or chat transcript.
-
-### Option B — Manual CLI & Stdio MCP Setup
+### Option A — Clone and Run Locally (Node.js 20+)
 
 ```bash
-# 1. Install the local CLI + stdio MCP runtime (~/.local/bin/pariflow-agent)
-curl -fsSL https://pariflow.com/api/agent/install | sh
+git clone https://github.com/Aduersarius/pariflow-agent-starter.git
+cd pariflow-agent-starter
+npm install
 
-# 2. Authenticate with a 10-minute setup code (recommended)
-PARIFLOW_SETUP_CODE=YOUR_ONE_TIME_CODE "$HOME/.local/bin/pariflow-agent" connect
+# Verify the local MCP stdio server handshake (registers all 19 tools)
+npm run test:smoke
 
-# OR configure with an API key directly (saved to ~/.pariflow/agent.json, mode 0600)
-PARIFLOW_API_KEY=YOUR_AGENT_KEY "$HOME/.local/bin/pariflow-agent" configure
-
-# Alternative: skip local file config and export environment variables
-export PARIFLOW_BASE_URL=https://pariflow.com
+# Configure a scoped API key from https://pariflow.com -> Settings -> Agent access
 export PARIFLOW_API_KEY=YOUR_AGENT_KEY
+export PARIFLOW_BASE_URL=https://pariflow.com
+
+# Start the stdio MCP server directly from this repository
+npm start
 ```
 
-Add `pariflow` to your MCP client config:
+### Option B — Run via Docker (Built From This Repository)
+
+```bash
+docker build -t pariflow-agent-mcp .
+docker run -i --rm -e PARIFLOW_API_KEY=YOUR_AGENT_KEY pariflow-agent-mcp
+```
+
+### Configure MCP Clients
 
 **Claude Code (`claude mcp add`)**
 ```bash
-claude mcp add pariflow -- sh -lc '"$HOME/.local/bin/pariflow-agent" mcp'
+claude mcp add pariflow -- node /absolute/path/to/pariflow-agent-starter/src/pariflow-agent.mjs mcp
 ```
 
 **Cursor (`.cursor/mcp.json`) / Claude Desktop / Generic MCP Clients**
@@ -68,8 +66,12 @@ claude mcp add pariflow -- sh -lc '"$HOME/.local/bin/pariflow-agent" mcp'
 {
   "mcpServers": {
     "pariflow": {
-      "command": "sh",
-      "args": ["-lc", "\"$HOME/.local/bin/pariflow-agent\" mcp"]
+      "command": "node",
+      "args": ["/absolute/path/to/pariflow-agent-starter/src/pariflow-agent.mjs", "mcp"],
+      "env": {
+        "PARIFLOW_API_KEY": "YOUR_AGENT_KEY",
+        "PARIFLOW_BASE_URL": "https://pariflow.com"
+      }
     }
   }
 }
@@ -78,9 +80,11 @@ claude mcp add pariflow -- sh -lc '"$HOME/.local/bin/pariflow-agent" mcp'
 **Codex (`~/.codex/config.toml`)**
 ```toml
 [mcp_servers.pariflow]
-command = "sh"
-args = ["-lc", "\"$HOME/.local/bin/pariflow-agent\" mcp"]
+command = "node"
+args = ["/absolute/path/to/pariflow-agent-starter/src/pariflow-agent.mjs", "mcp"]
 ```
+
+*(You can also save credentials locally via `PARIFLOW_API_KEY=YOUR_AGENT_KEY node src/pariflow-agent.mjs configure`, which writes `~/.pariflow/agent.json` with `0600` owner-only permissions.)*
 
 Verify the server responds by asking your agent to call `get_started` and `get_account_summary`.
 
@@ -139,7 +143,7 @@ node scripts/inspect-preipo-perps.mjs
 
 ## Complete MCP Tool Surface (19 Tools + 1 Prompt)
 
-Verified directly against `pariflow-agent.mjs` (`https://pariflow.com/api/agent/cli`). Every tool carries standard MCP `readOnlyHint` / `destructiveHint` / `idempotentHint` annotations.
+Implemented in [`src/pariflow-agent.mjs`](src/pariflow-agent.mjs) and verified locally by `npm run test:smoke` (`scripts/smoke-mcp.mjs`). Every tool carries standard MCP `readOnlyHint` / `destructiveHint` / `idempotentHint` annotations.
 
 | Category | MCP Tool | Permission | Purpose |
 |---|---|---|---|
@@ -163,7 +167,7 @@ Verified directly against `pariflow-agent.mjs` (`https://pariflow.com/api/agent/
 | Strategies | `get_strategy_status` | `read` | Inspect lifecycle state, latest run totals, end date, and next scan |
 | Strategies | `list_strategies` | `read` | List saved strategies filtered by `DRAFT\|ACTIVE\|PAUSED\|COMPLETED` |
 
-> **CLI Flag Notes:** Always pass `--account-mode DEMO` explicitly on `preview-trade` and `trade` (omitting it defaults to `LIVE`). On `start-strategy`, pass `--confirm` as a standalone boolean flag (not `--confirm=true`).
+> **CLI Safety Defaults:** `preview-trade`, `trade`, `preview-perp`, and `trade-perp` all default `accountMode` to `DEMO` unless `--account-mode LIVE` is passed explicitly. Both `--confirm` and `--confirm=true` are accepted on `start-strategy`.
 
 ---
 

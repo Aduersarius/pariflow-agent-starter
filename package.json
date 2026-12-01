@@ -1,9 +1,13 @@
 {
   "name": "pariflow-agent-starter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
   "type": "module",
-  "description": "DEMO-first starter scripts, risk-bounded configs, and Claude Code / Codex / Cursor workflows for Pariflow Agent MCP & CLI",
+  "description": "Open-source stdio MCP server (19 tools), CLI, and DEMO-first strategy workflows for Pariflow prediction markets and 211 perpetual futures",
+  "main": "./src/pariflow-agent.mjs",
+  "bin": {
+    "pariflow-agent": "./src/pariflow-agent.mjs"
+  },
   "license": "MIT",
   "homepage": "https://docs.pariflow.com/developers/agent-mcp-cli",
   "repository": {
@@ -14,9 +18,15 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "start": "node src/pariflow-agent.mjs mcp",
+    "test:smoke": "node scripts/smoke-mcp.mjs",
     "scan": "node scripts/run-demo-strategy.mjs --mode scan",
     "draft": "node scripts/run-demo-strategy.mjs --mode draft --config configs/whale-replay-demo.json",
     "perps": "node scripts/inspect-preipo-perps.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
   },
   "keywords": [
     "mcp",
