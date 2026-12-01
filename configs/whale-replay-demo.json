@@ -1,0 +1,20 @@
+{
+  "name": "30-day whale filter (DEMO)",
+  "accountMode": "DEMO",
+  "durationDays": 30,
+  "scanIntervalMinutes": 360,
+  "minSignalAmount": 70000,
+  "maxExpiryDays": 7,
+  "slippageCents": 0.01,
+  "minRiskPct": 0.03,
+  "maxRiskPct": 0.1,
+  "maxPositionSize": 500,
+  "maxOpenExposurePct": 0.4,
+  "maxDailyNewRisk": 1000,
+  "maxSignalsPerRun": 5,
+  "clientReviewGuardrails": {
+    "maxEntryPrice": 0.9,
+    "maxCopiesPerEvent": 1,
+    "note": "Client-side scan guardrails from the 30-day replay post-mortem: >=90c entries netted -$392 (10W +$87 vs 1L -$479), and 6/12 losses came from copying the same event twice."
+  }
+}

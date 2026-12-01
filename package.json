@@ -1,0 +1,32 @@
+{
+  "name": "pariflow-agent-starter",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "DEMO-first starter scripts, risk-bounded configs, and Claude Code / Codex / Cursor workflows for Pariflow Agent MCP & CLI",
+  "license": "MIT",
+  "homepage": "https://docs.pariflow.com/developers/agent-mcp-cli",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aduersarius/pariflow-agent-starter.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "scan": "node scripts/run-demo-strategy.mjs --mode scan",
+    "draft": "node scripts/run-demo-strategy.mjs --mode draft --config configs/whale-replay-demo.json",
+    "perps": "node scripts/inspect-preipo-perps.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "pariflow",
+    "prediction-markets",
+    "perpetual-futures",
+    "paper-trading",
+    "claude-code",
+    "codex",
+    "cursor"
+  ]
+}
