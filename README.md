@@ -2,9 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
-<!-- Replace after approval on glama.ai/mcp:
-[![Glama MCP](https://glama.ai/mcp/servers/@Aduersarius/pariflow-agent-starter/badge.svg)](https://glama.ai/mcp/servers/@Aduersarius/pariflow-agent-starter)
--->
+[![Pariflow Agent MCP server](https://glama.ai/mcp/servers/Aduersarius/pariflow-agent-starter/badges/score.svg)](https://glama.ai/mcp/servers/Aduersarius/pariflow-agent-starter)
 
 Self-contained open-source **Model Context Protocol (MCP) stdio server** ([`src/pariflow-agent.mjs`](src/pariflow-agent.mjs)), CLI, and DEMO-first strategy workflows for **Pariflow** (`pariflow.com`).
 
@@ -168,6 +166,16 @@ Implemented in [`src/pariflow-agent.mjs`](src/pariflow-agent.mjs) and verified l
 | Strategies | `list_strategies` | `read` | List saved strategies filtered by `DRAFT\|ACTIVE\|PAUSED\|COMPLETED` |
 
 > **CLI Safety Defaults:** `preview-trade`, `trade`, `preview-perp`, and `trade-perp` all default `accountMode` to `DEMO` unless `--account-mode LIVE` is passed explicitly. Both `--confirm` and `--confirm=true` are accepted on `start-strategy`.
+
+---
+
+## Glama MCP Directory
+
+This server is listed on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/Aduersarius/pariflow-agent-starter), where you can browse all 19 tools, inspect quality checks, and test the server online with [MCP Inspector](https://glama.ai/mcp/inspector):
+
+<a href="https://glama.ai/mcp/servers/Aduersarius/pariflow-agent-starter">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/Aduersarius/pariflow-agent-starter/badges/card.svg" alt="Pariflow Agent MCP server" />
+</a>
 
 ---
 
