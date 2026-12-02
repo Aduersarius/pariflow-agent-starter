@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen.svg)](https://nodejs.org/)
 [![Pariflow Agent MCP server](https://glama.ai/mcp/servers/Aduersarius/pariflow-agent-starter/badges/score.svg)](https://glama.ai/mcp/servers/Aduersarius/pariflow-agent-starter)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/aduersarius/pariflow-agent-starter)
 
 Self-contained open-source **Model Context Protocol (MCP) stdio server** ([`src/pariflow-agent.mjs`](src/pariflow-agent.mjs)), CLI, and DEMO-first strategy workflows for **Pariflow** (`pariflow.com`).
 
